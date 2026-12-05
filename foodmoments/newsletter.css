@@ -1,0 +1,171 @@
+/* The newsletter and invitation pages (/foodmoments/newsletter/, /foodmoments/friends/), on top of
+   foodmoments.css and in its colours. Copied into the site by scripts/website/build.py; edit it
+   here. Phone first: most people arrive from a link on their iPhone.
+
+   Redesigned 2026-11-14 (owner: "make it nice"): the landing page's hero, long. The gingham runs
+   under the whole page down to the footer; one white napkin holds the heading, the short text and
+   the form, so nothing sits on bare white; on a wide screen the same phone stands beside it. Air
+   above every start, in a steady rhythm. */
+
+/* ------------------------------------------------------------- the table -- */
+.nl-table { padding: 112px 0 128px; }
+.nl-hero {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 48px; align-items: center;
+}
+.nl-napkin { padding: 60px 44px 52px; }
+
+.nl h1 {
+  font-size: clamp(34px, 4.2vw, 44px); font-weight: 800; letter-spacing: -.035em; line-height: 1.04;
+  text-wrap: balance; overflow-wrap: break-word; hyphens: manual;
+}
+.nl .lead { margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: var(--soft); }
+.nl p { text-align: left; hyphens: manual; }
+.nl h2 { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+.nl h2:focus { outline: none; }
+.nl h3 { font-size: 19px; margin: 40px 0 12px; }
+
+/* --------------------------------------------------------------- the form -- */
+.nl-card { margin: 48px 0 0; padding: 44px 0 0; border-top: 1px solid var(--line); }
+
+.nl-label { display: block; font-weight: 600; font-size: 15.5px; margin: 0 0 8px; }
+/* 17px: below 16px Safari zooms into the field when it is tapped. The fields are the cloth, washed
+   out, so they belong to the napkin rather than lying on it. */
+.nl-input {
+  display: block; width: 100%; margin: 0 0 24px; padding: 14px 16px;
+  font: inherit; font-size: 17px; color: var(--ink); background: var(--wash);
+  border: 1.5px solid #dbe7f4; border-radius: 14px; -webkit-appearance: none; appearance: none;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.nl-input:hover { border-color: var(--cloth-deep); }
+.nl-input:focus { outline: none; background: #fff; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(10, 108, 220, .14); }
+.nl-word { text-transform: uppercase; letter-spacing: .06em; }
+.nl-word::placeholder { text-transform: none; letter-spacing: 0; }
+.nl-code-input {
+  margin-bottom: 10px; font-size: 30px; letter-spacing: .4em; text-align: center; text-indent: .4em;
+  font-variant-numeric: tabular-nums; padding: 14px 10px;
+}
+
+.nl-check { display: flex; gap: 14px; align-items: flex-start; margin: 4px 0 18px; font-size: 15.5px; line-height: 1.55; cursor: pointer; }
+.nl-check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); cursor: pointer; }
+.nl-check b { color: var(--ink); }
+
+/* The landing's pill, in the app's tint: one big friendly button per step. */
+.nl-btn {
+  display: block; width: 100%; margin: 32px 0 0; padding: 17px 24px; border: 0; border-radius: 999px;
+  background: var(--accent); color: #fff; font: inherit; font-size: 17.5px; font-weight: 600; letter-spacing: -.005em;
+  text-align: center; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(10, 108, 220, .24); transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.nl-btn:hover { text-decoration: none; background: #075cbd; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(10, 108, 220, .28); }
+.nl-btn:active { transform: translateY(1px); }
+.nl-btn:disabled { opacity: .55; cursor: default; transform: none; }
+a.nl-btn:focus-visible, .nl-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+
+.nl-link {
+  background: none; border: 0; padding: 4px 0; font: inherit; font-size: 15.5px; font-weight: 600;
+  color: var(--accent); cursor: pointer;
+}
+.nl-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.nl-link:disabled { opacity: .55; cursor: default; }
+.nl-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin: 20px 0 0; }
+
+.nl-sent { font-size: 17px; margin: 0 0 28px; }
+.nl-sent b { overflow-wrap: anywhere; }
+.nl-hint { font-size: 14px; color: var(--soft); margin: 0 0 4px; }
+.nl-note { background: var(--wash); border-radius: 16px; padding: 14px 18px; font-size: 15.5px; margin: 0 0 20px; }
+.nl-note .nl-link { display: inline; padding: 0; }
+.nl-error {
+  margin: 22px 0 0; padding: 13px 16px; border-radius: 14px; font-size: 15.5px;
+  background: #fdeeee; color: #9d1c1c;
+}
+.nl-status { margin: 12px 0 0; min-height: 1.6em; font-size: 14px; color: var(--soft); text-align: center !important; }
+.nl-status:empty { margin: 0; min-height: 0; }
+
+/* the three reassurances, small, under the button */
+.nl ul.nl-points { list-style: none; margin: 32px 0 0; padding: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); }
+.nl ul.nl-points li { position: relative; margin: 0 0 8px; padding-left: 24px; text-align: left; hyphens: manual; }
+.nl a[href^="mailto:"] { white-space: nowrap; }
+.nl ul.nl-points li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.nl-fine { font-size: 14px; color: var(--soft); margin-top: 28px; }
+
+/* done: the App Store badge, for those who install after signing up */
+.nl-get-app { margin: 36px 0 0; padding: 26px 24px 28px; text-align: center; background: var(--wash); border-radius: 20px; }
+.nl-get-app p { margin: 0 0 14px; font-weight: 600; text-align: center !important; }
+
+/* ----------------------------------------------------------------- the offer -- */
+/* The code large, copy beside it, then the one big button. */
+.nl-code-box {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 24px 0 0; padding: 18px 20px; border-radius: 18px; background: var(--wash); border: 1.5px dashed var(--cloth-deep);
+}
+.nl-code-box output {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(20px, 5vw, 28px);
+  font-weight: 700; letter-spacing: .06em; word-break: break-all; user-select: all; -webkit-user-select: all;
+}
+.nl-copy {
+  flex: none; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--accent); background: #fff;
+  color: var(--accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.nl-copy:hover { background: var(--accent); color: #fff; }
+.nl-redeem { font-size: 18px; padding: 18px 24px; }
+/* On a computer the link cannot redeem here: the code and the steps lead, the link is secondary. */
+.nl-card[data-device="other"] .nl-redeem {
+  background: #fff; color: var(--accent); border: 1.5px solid var(--accent); font-size: 16px; padding: 13px 20px; box-shadow: none;
+}
+.nl-card[data-device="other"] .nl-redeem:hover { background: var(--wash); }
+.nl .nl-redeem + .nl-hint { margin-top: 12px; text-align: center; }
+.nl ol.nl-steps { margin: 0 0 8px; padding-left: 24px; }
+.nl ol.nl-steps li { margin: 0 0 8px; text-align: left; }
+
+/* --------------------------------------------------- the invitation page -- */
+/* Owner, 2026-11-14: short, light, airy. On the napkin: what the app is, one privacy line, the
+   headline, the gift, three numbered steps in the app's blue — then the form. */
+.napkin .nl-kicker { margin: 0 0 10px; font-size: 16px; color: var(--soft); }
+.napkin .nl-kicker a { font-weight: 700; }
+.napkin .nl-privacy { margin: 0 0 36px; font-size: 14px; line-height: 1.5; color: var(--soft); }
+.napkin ol.nl-how { list-style: none; counter-reset: how; margin: 36px 0 0; padding: 0; }
+.napkin ol.nl-how li {
+  counter-increment: how; position: relative; margin: 0 0 16px; padding-left: 44px;
+  font-size: 16.5px; line-height: 1.5; text-align: left;
+}
+.napkin ol.nl-how li:last-child { margin-bottom: 0; }
+.napkin ol.nl-how li::before {
+  content: counter(how); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; line-height: 28px; text-align: center;
+}
+.nl-keep { font-size: 14.5px; color: var(--soft); margin: 6px 0 0; }
+/* after the form, still on the napkin: pass it on, tell us, the small print */
+.nl-after { margin: 48px 0 0; padding-top: 40px; border-top: 1px solid var(--line); }
+.nl-after p { margin: 0 0 16px; font-size: 16px; line-height: 1.6; }
+.nl-after p.nl-fine { margin: 24px 0 0; font-size: 13.5px; }
+
+/* ------------------------------------------------------------ narrow screens -- */
+@media (max-width: 860px) {
+  .nl-hero { grid-template-columns: 1fr; gap: 64px; }
+  .nl-napkin { width: 100%; max-width: 600px; margin: 0 auto; }
+  .nl-phone { max-width: 260px; }
+}
+@media (max-width: 700px) {
+  .nl-table { padding: 56px 0 72px; }
+  .nl-napkin { padding: 40px 24px 36px; }
+  .nl-card { margin-top: 40px; padding-top: 36px; }
+  .nl-phone { max-width: 230px; }
+  .nl-after { margin-top: 40px; padding-top: 32px; }
+}
+@media (max-width: 460px) {
+  .nl-code-box { flex-direction: column; align-items: stretch; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nl-btn, .nl-input { transition: none; }
+}
+
+/* The cloth runs to the footer's column; the usual 128px above the footer would leave a white band. */
+.nl + .wrap footer { margin-top: 0; border-top: 0; }
+
+/* No phone picture on a phone: the card is enough (owner, 2026-11-14). */
+@media (max-width: 700px) { img.phone.nl-phone { display: none !important; } }
+.nl-error { margin-top: 14px; }
+
+/* More air before the first box (owner, 2026-11-14). */
+.nl-check:has(#nl-adult) { margin-top: 30px; }
