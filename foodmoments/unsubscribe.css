@@ -1,0 +1,67 @@
+/* The unsubscribe page (/foodmoments/unsubscribe/), on top of foodmoments.css and in its colours.
+   Copied into the site by scripts/website/build.py; edit it here. Since 2026-11-14 the landing
+   page's hero, like the newsletter pages: the cloth down to the footer, one napkin with the app icon
+   peeking over its edge, the same phone beside it on a wide screen. Airy, phone first. */
+
+.un-table { padding: 136px 0 128px; }
+.un-hero {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 48px; align-items: center;
+}
+.un-card { position: relative; padding: 92px 48px 56px; }
+/* The icon sits half above the napkin, a little askew, like a plate set down in a hurry. */
+.un-icon {
+  position: absolute; left: 48px; top: 0; width: 112px; height: 112px;
+  border-radius: 22.5%; transform: translateY(-50%) rotate(-6deg);
+  box-shadow: 0 2px 4px rgba(23, 34, 49, .08), 0 14px 32px rgba(23, 34, 49, .18);
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+.un-card[data-now="done"] .un-icon { transform: translateY(-50%) rotate(4deg); }
+
+.un h1 {
+  font-size: clamp(34px, 4.4vw, 46px); font-weight: 800; letter-spacing: -.035em; line-height: 1.06; margin: 0;
+  text-wrap: balance; overflow-wrap: break-word;
+}
+.un h1:focus { outline: none; }
+.un p { margin: 0; line-height: 1.6; }
+.un-lead { margin-top: 22px !important; font-size: 18px; color: var(--soft); }
+.un-state > p + p { margin-top: 28px; font-size: 16.5px; }
+.un-state > p.un-small { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--soft); }
+.un a { font-weight: 600; overflow-wrap: anywhere; }
+
+/* the newsletter pages' pill */
+.un-btn {
+  display: inline-block; margin: 40px 0 0; min-width: 240px; padding: 17px 32px; border: 0; border-radius: 999px;
+  background: var(--accent); color: #fff; font: inherit; font-size: 17.5px; font-weight: 600; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(10, 108, 220, .24); transition: transform .15s ease, background .15s ease;
+}
+.un-btn:hover { background: #075cbd; transform: translateY(-1px); }
+.un-btn:active { transform: translateY(1px); }
+.un-btn:disabled { opacity: .6; cursor: default; transform: none; }
+.un-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+.un-error {
+  margin: 24px 0 0 !important; padding: 13px 16px; border-radius: 14px; font-size: 15.5px;
+  background: #fdeeee; color: #9d1c1c;
+}
+
+@media (max-width: 860px) {
+  .un-hero { grid-template-columns: 1fr; gap: 64px; }
+  .un-card { width: 100%; max-width: 600px; margin: 0 auto; }
+  .un-phone { max-width: 260px; }
+}
+@media (max-width: 700px) {
+  .un-table { padding: 96px 0 72px; }
+  .un-card { padding: 76px 24px 40px; }
+  .un-icon { left: 24px; width: 96px; height: 96px; }
+  .un-phone { max-width: 230px; }
+  .un-btn { display: block; width: 100%; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .un-icon, .un-btn { transition: none; }
+}
+
+/* The cloth runs to the footer's column; the usual 128px above the footer would leave a white band. */
+.un + .wrap footer { margin-top: 0; border-top: 0; }
+
+/* No phone picture on a phone: the card is enough (owner, 2026-11-14). */
+@media (max-width: 700px) { img.phone.un-phone { display: none !important; } }
